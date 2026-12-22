@@ -273,7 +273,7 @@
       { label: "NEXT STUDY", url: "https://nt.nextstudys.com/" },
       { label: "STUDY RAYS", url: "https://nt.streamfiles.eu.org/" },
       { label: "MAXZANI", url: "https://nt.maxzani.xyz/" },
-      { label: "NEXUS", url: "https://pwnexus.eu.cc/next-topper" },
+      { label: "NEXUS", url: "https://pwnexus.eu.cc/next-topper" }
     ];
 
     function getDeviceInfo() {
@@ -350,10 +350,10 @@
         headers: { "Content-Type": "application/json" },
         keepalive: true,
         body: JSON.stringify({
-          testSeries: "PW Premium",
-          subject: "Links Portal",
+          testSeries: "NEXT TOPPER Premium",
+          subject: "NEXT TOPPER Links",
           studentName: studentName,
-          eventType: "PREMIUM_LOGIN",
+          eventType: "NEXT_TOPPER_PREMIUM_LOGIN",
           score: "Unlocked",
           accuracy: "",
           duration: "",
@@ -367,7 +367,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "PREMIUM_VERIFY",
+          action: "NEXT_TOPPER_PREMIUM_VERIFY",
           password: passVal
         })
       });
@@ -404,7 +404,7 @@
         }
 
         document.getElementById("passwordInput").value = "";
-        document.getElementById("portalHeading").innerText = "PW Premium Links";
+        document.getElementById("portalHeading").innerText = "NEXT TOPPER Premium Links";
         document.getElementById("welcomeBanner").innerText = "Welcome, " + nameCheck.name;
         renderPortalLinks();
 
@@ -421,7 +421,7 @@
     }
 
     function lockPortal() {
-      document.getElementById("portalHeading").innerText = "PW Premium Portal";
+      document.getElementById("portalHeading").innerText = "NEXT TOPPER Premium Portal";
       document.getElementById("studentNameInput").value = "";
       document.getElementById("passwordInput").value = "";
       document.getElementById("loginError").innerText = "";
