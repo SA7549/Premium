@@ -60,13 +60,14 @@
       box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
       animation: rgbFlowSlow 7.5s linear infinite;
     }
-    h2 {
+    h2,
+    .rgb-heading {
       margin: 0 0 6px;
       font-size: clamp(21px, 4.8vw, 25px);
       font-weight: 900;
       text-align: center;
-      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #38bdf8);
-      background-size: 220% auto;
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -151,12 +152,37 @@
       padding: 12px 14px;
       border-radius: 12px;
       background: rgba(9, 17, 36, 0.9);
-      border: 1px solid rgba(125, 211, 252, 0.28);
+      border: 1.5px solid rgba(167, 139, 250, 0.5);
       text-align: center;
       font-size: 14px;
-      font-weight: 700;
-      color: #bae6fd;
-      margin-bottom: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(9, 17, 36, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.16s ease, background 0.2s ease;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .link-btn:hover {
+      transform: translateX(3px);
+      background: rgba(56, 189, 248, 0.14);
     }
     footer {
       padding: 16px 10px 8px;
@@ -204,26 +230,24 @@
   <div class="card">
     <div class="header-center">
       <div class="badge">PW • PREMIUM</div>
-      <h2>PW Premium Portal</h2>
+      <h2 id="portalHeading">PW Premium Portal</h2>
     </div>
 
-    <!-- Step 1: Login Screen -->
     <div id="loginArea">
-      <p class="sub-text">Enter your name and Premium Password to continue to Admin.</p>
+      <p class="sub-text">Enter your name and Premium Password to unlock your links.</p>
       <div class="login-box">
         <input type="text" id="studentNameInput" placeholder="ENTER YOUR NAME (FOR EX:- RAM)">
         <input type="password" id="passwordInput" placeholder="ENTER PREMIUM PASSWORD">
-        <button class="action-btn" id="unlockBtn" type="button" onclick="unlockPortal()">Unlock &amp; Continue</button>
+        <button class="action-btn" id="unlockBtn" type="button" onclick="unlockPortal()">Unlock Links</button>
       </div>
       <div id="loginError"></div>
     </div>
 
-    <!-- Step 2: Direct Link Screen -->
     <div id="redirectArea" style="display: none;">
-      <div class="welcome-banner" id="welcomeBanner">Verified! Redirecting to Admin...</div>
-      <a class="action-btn" id="directAdminLink" href="https://sa7549.github.io/Admin/">
-        Open Admin Portal →
-      </a>
+      <div class="welcome-banner">
+        <span class="creator-rgb-text" id="welcomeBanner">Welcome</span>
+      </div>
+      <div class="links-grid" id="linksContainer"></div>
       <button class="secondary-btn" type="button" onclick="lockPortal()">Lock / Exit</button>
     </div>
   </div>
@@ -235,9 +259,19 @@
   </footer>
 
   <script>
-    const TARGET_URL = "https://sa7549.github.io/Admin/";
     const WORKER_API_URL = "https://potal-guard.opchallenge007.workers.dev";
-    let redirectTimer = null;
+
+    const PORTAL_LINKS = [
+      { label: "PW SNIP", url: "https://tecuter.com/" },
+      { label: "EDU VIBE", url: "https://pw.eduvibe.cc.cd/" },
+      { label: "PW MARCO", url: "https://web.pwmarco.xyz/study/batches" },
+      { label: "STUDY STARK", url: "https://vidcloud.eu.org/#batches" },
+      { label: "ARYA VIDYA", url: "https://stream.aryavidya.cc/#/batches" },
+      { label: "STUDY RAYS", url: "https://streamfiles.eu.org/" },
+      { label: "STUDY UNIVERSE", url: "https://ais-pre-jb72uy6rhhzvgzottfhmmq-835984064510.asia-northeast1.run.app/" },
+      { label: "ELITE STUDY PRO", url: "https://elitexpw.ai.studio/study/batches" },
+      { label: "ELITE STUDY PRO MAX", url: "https://elitepromax.ai.studio/#home" },
+    ];
 
     function getDeviceInfo() {
       const ua = navigator.userAgent || "";
@@ -273,13 +307,48 @@
       return { ok: true, name: clean };
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPortalLinks() {
+      const container = document.getElementById("linksContainer");
+      container.innerHTML = "";
+
+      PORTAL_LINKS.forEach((item, index) => {
+        const title = (item.label || "").trim() || `Website ${index + 1}`;
+        const url = (item.url || "").trim();
+
+        if (url) {
+          const a = document.createElement("a");
+          a.className = "link-btn";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span class="creator-rgb-text">${escapeHtml(title)}</span><span>→</span>`;
+          container.appendChild(a);
+        } else {
+          const div = document.createElement("div");
+          div.className = "link-btn";
+          div.style.opacity = "0.6";
+          div.innerHTML = `<span class="creator-rgb-text">${escapeHtml(title)}</span><span>Add URL</span>`;
+          container.appendChild(div);
+        }
+      });
+    }
+
     function logPortalAccess(studentName) {
-      fetch(WORKER_API_URL, {
+      return fetch(WORKER_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({
           testSeries: "PW Premium",
-          subject: "Admin Redirect",
+          subject: "Links Portal",
           studentName: studentName,
           eventType: "PREMIUM_LOGIN",
           score: "Unlocked",
@@ -332,29 +401,24 @@
         }
 
         document.getElementById("passwordInput").value = "";
-        document.getElementById("directAdminLink").href = TARGET_URL;
-        document.getElementById("welcomeBanner").innerText =
-          "Welcome, " + nameCheck.name + " • Redirecting to Admin...";
+        document.getElementById("portalHeading").innerText = "PW Premium Links";
+        document.getElementById("welcomeBanner").innerText = "Welcome, " + nameCheck.name;
+        renderPortalLinks();
 
-        logPortalAccess(nameCheck.name);
+        await logPortalAccess(nameCheck.name);
 
         document.getElementById("loginArea").style.display = "none";
         document.getElementById("redirectArea").style.display = "block";
-
-        clearTimeout(redirectTimer);
-        redirectTimer = setTimeout(() => {
-          window.location.href = TARGET_URL;
-        }, 1200);
       } catch (err) {
         errEl.innerText = "Connection error. Please try again.";
       } finally {
         btnEl.disabled = false;
-        btnEl.innerText = "Unlock & Continue";
+        btnEl.innerText = "Unlock Links";
       }
     }
 
     function lockPortal() {
-      clearTimeout(redirectTimer);
+      document.getElementById("portalHeading").innerText = "PW Premium Portal";
       document.getElementById("studentNameInput").value = "";
       document.getElementById("passwordInput").value = "";
       document.getElementById("loginError").innerText = "";
