@@ -1,1 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WELCOME TO NEXT TOPPER PREMIUM | @SHIVANAND ARYAN</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: clamp(18px, 4vw, 36px) clamp(12px, 3vw, 20px) clamp(14px, 3vw, 22px);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(251, 113, 133, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(167, 139, 250, 0.2), transparent 50%),
+        linear-gradient(150deg, #060c1d 0%, #101130 52%, #050a17 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card {
+      background: linear-gradient(160deg, rgba(14, 27, 56, 0.92), rgba(7, 14, 30, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: clamp(22px, 5vw, 30px) clamp(16px, 4vw, 24px);
+      max-width: 560px;
+      width: 100%;
+      margin: auto;
+      border-radius: 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.45s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header-center {
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
+      background-size: 220% auto;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    h2,
+    .rgb-heading {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 4.8vw, 25px);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .sub-text {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: #0b1324;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+    .action-btn {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
+      background-size: 220% auto;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+      transition: transform 0.15s, filter 0.2s;
+      animation: rgbFlowSlow 7.5s linear infinite;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .action-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .secondary-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1.5px solid rgba(167, 139, 250, 0.42);
+      background: rgba(11, 19, 36, 0.9);
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    #loginError {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      color: #f87171;
+    }
+    .welcome-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(9, 17, 36, 0.9);
+      border: 1.5px solid rgba(167, 139, 250, 0.5);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .link-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: rgba(9, 17, 36, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.16s ease, background 0.2s ease;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .link-btn:hover {
+      transform: translateX(3px);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    footer {
+      padding: 16px 10px 8px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(8, 15, 32, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+      font-size: clamp(11.5px, 3vw, 13px);
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .creator-rgb-text {
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    @keyframes rgbFlowSlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+    @keyframes rgbBorderGlowSlow {
+      0% { border-color: rgba(255, 59, 92, 0.72); }
+      33% { border-color: rgba(46, 196, 182, 0.75); }
+      66% { border-color: rgba(168, 85, 247, 0.78); }
+      100% { border-color: rgba(255, 59, 92, 0.72); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header-center">
+      <div class="badge">NEXT TOPPER • PREMIUM</div>
+      <h2 id="portalHeading">NEXT TOPPER Premium Portal</h2>
+    </div>
 
+    <div id="loginArea">
+      <p class="sub-text">Enter your name and Premium Password to unlock your links.</p>
+      <div class="login-box">
+        <input type="text" id="studentNameInput" placeholder="ENTER YOUR NAME (FOR EX:- RAM)">
+        <input type="password" id="passwordInput" placeholder="ENTER PREMIUM PASSWORD">
+        <button class="action-btn" id="unlockBtn" type="button" onclick="unlockPortal()">Unlock Links</button>
+      </div>
+      <div id="loginError"></div>
+    </div>
+
+    <div id="redirectArea" style="display: none;">
+      <div class="welcome-banner">
+        <span class="creator-rgb-text" id="welcomeBanner">Welcome</span>
+      </div>
+      <div class="links-grid" id="linksContainer"></div>
+      <button class="secondary-btn" type="button" onclick="lockPortal()">Lock / Exit</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="creator-pill">
+      <span class="creator-rgb-text">CREATED BY @SHIVANAND ARYAN</span>
+    </div>
+  </footer>
+
+  <script>
+    const WORKER_API_URL = "https://potal-guard.opchallenge007.workers.dev";
+
+    const PORTAL_LINKS = [
+      { label: "PRIME NEXT TOPPER", url: "https://ais-pre-xhtsv4z2yfsi6jzvb7lh27-983818827544.asia-east1.run.app/" },
+      { label: "STUDY KOALA", url: "https://study-koala-nt.ai.studio/" },
+      { label: "OMEGAX", url: "https://omegax.in.net/nt/all-courses" },
+      { label: "GB STUDY", url: "https://www.gbstudys.cc.cd/app/42fe7cab-5909-4d3e-b48b-918e67277520" },
+      { label: "DELTA STUDY", url: "https://delta-verse.xyz/nexttoppers" },
+      { label: "NEXUS STUDY", url: "https://nexusstudy.cc.cd/app/e4168203-2fa7-415c-992e-7b6f455256d6" },
+      { label: "STUDY BUNNY", url: "https://studybunny-nt.ai.studio/" },
+      { label: "DEVCODERZ", url: "https://nexttoppers.devcoderz.xyz/" },
+      { label: "NEXT STUDY", url: "https://nt.nextstudys.com/" },
+      { label: "STUDY RAYS", url: "https://nt.streamfiles.eu.org/" },
+      { label: "MAXZANI", url: "https://nt.maxzani.xyz/" },
+      { label: "NEXUS", url: "https://pwnexus.eu.cc/next-topper" }
+    ];
+
+    function getDeviceInfo() {
+      const ua = navigator.userAgent || "";
+      let os = "Unknown OS";
+      if (/android/i.test(ua)) os = "Android";
+      else if (/iphone|ipad|ipod/i.test(ua)) os = "iOS";
+      else if (/windows/i.test(ua)) os = "Windows";
+      else if (/macintosh|mac os x/i.test(ua)) os = "macOS";
+      else if (/linux/i.test(ua)) os = "Linux";
+
+      let browser = "Browser";
+      if (/edg\//i.test(ua)) browser = "Edge";
+      else if (/opr\//i.test(ua) || /opera/i.test(ua)) browser = "Opera";
+      else if (/firefox|fxios/i.test(ua)) browser = "Firefox";
+      else if (/chrome|crios/i.test(ua)) browser = "Chrome";
+      else if (/safari/i.test(ua)) browser = "Safari";
+
+      let formFactor = "Desktop";
+      if (/tablet|ipad/i.test(ua)) formFactor = "Tablet";
+      else if (/mobile|android|iphone|ipod/i.test(ua)) formFactor = "Mobile";
+
+      return `${os} • ${browser} • ${formFactor}`;
+    }
+
+    function isValidRealName(rawName) {
+      const clean = String(rawName || "").trim().replace(/\s+/g, " ");
+      if (clean.length < 3 || clean.length > 35) {
+        return { ok: false, reason: "Please enter a valid name (at least 3 letters)." };
+      }
+      if (!/^[A-Za-z.]+(?: [A-Za-z.]+)*$/.test(clean)) {
+        return { ok: false, reason: "Use letters, spaces, or initials with dot only." };
+      }
+      return { ok: true, name: clean };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPortalLinks() {
+      const container = document.getElementById("linksContainer");
+      container.innerHTML = "";
+
+      PORTAL_LINKS.forEach((item, index) => {
+        const title = (item.label || "").trim() || `Website ${index + 1}`;
+        const url = (item.url || "").trim();
+
+        if (url) {
+          const a = document.createElement("a");
+          a.className = "link-btn";
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.innerHTML = `<span class="creator-rgb-text">${escapeHtml(title)}</span><span>→</span>`;
+          container.appendChild(a);
+        } else {
+          const div = document.createElement("div");
+          div.className = "link-btn";
+          div.style.opacity = "0.6";
+          div.innerHTML = `<span class="creator-rgb-text">${escapeHtml(title)}</span><span>Add URL</span>`;
+          container.appendChild(div);
+        }
+      });
+    }
+
+    function logPortalAccess(studentName) {
+      return fetch(WORKER_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          testSeries: "PW Premium",
+          subject: "Links Portal",
+          studentName: studentName,
+          eventType: "PREMIUM_LOGIN",
+          score: "Unlocked",
+          accuracy: "",
+          duration: "",
+          deviceInfo: getDeviceInfo()
+        })
+      }).catch(() => {});
+    }
+
+    async function verifyPremiumPassword(passVal) {
+      const res = await fetch(WORKER_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "PREMIUM_VERIFY",
+          password: passVal
+        })
+      });
+      const data = await res.json();
+      return Boolean(res.ok && data && data.ok);
+    }
+
+    async function unlockPortal() {
+      const rawName = document.getElementById("studentNameInput").value || "";
+      const passVal = document.getElementById("passwordInput").value || "";
+      const errEl = document.getElementById("loginError");
+      const btnEl = document.getElementById("unlockBtn");
+
+      const nameCheck = isValidRealName(rawName);
+      if (!nameCheck.ok) {
+        errEl.innerText = nameCheck.reason;
+        return;
+      }
+
+      if (!passVal) {
+        errEl.innerText = "Please enter the Premium Password.";
+        return;
+      }
+
+      errEl.innerText = "";
+      btnEl.disabled = true;
+      btnEl.innerText = "Verifying...";
+
+      try {
+        const isValid = await verifyPremiumPassword(passVal);
+        if (!isValid) {
+          errEl.innerText = "Wrong Password. Please Try Again.";
+          return;
+        }
+
+        document.getElementById("passwordInput").value = "";
+        document.getElementById("portalHeading").innerText = "PW Premium Links";
+        document.getElementById("welcomeBanner").innerText = "Welcome, " + nameCheck.name;
+        renderPortalLinks();
+
+        await logPortalAccess(nameCheck.name);
+
+        document.getElementById("loginArea").style.display = "none";
+        document.getElementById("redirectArea").style.display = "block";
+      } catch (err) {
+        errEl.innerText = "Connection error. Please try again.";
+      } finally {
+        btnEl.disabled = false;
+        btnEl.innerText = "Unlock Links";
+      }
+    }
+
+    function lockPortal() {
+      document.getElementById("portalHeading").innerText = "PW Premium Portal";
+      document.getElementById("studentNameInput").value = "";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("loginError").innerText = "";
+      document.getElementById("redirectArea").style.display = "none";
+      document.getElementById("loginArea").style.display = "block";
+    }
+
+    document.getElementById("studentNameInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("passwordInput").focus();
+      }
+    });
+
+    document.getElementById("passwordInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        unlockPortal();
+      }
+    });
+  </script>
+</body>
+</html>
